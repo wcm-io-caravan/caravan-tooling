@@ -29,7 +29,7 @@
         Switch minimum Java version for build environment to Java 21. Default version for compilation remains Java 11.
       </action>
       <action type="update" dev="sseifert">
-        Update to global-parent 80.
+        Update shared dependencies to AEM 6.5.24.
       </action>
     </release>
 

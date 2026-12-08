@@ -181,13 +181,13 @@
       <dependency>
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-lang3</artifactId>
-        <!-- AEM 6.1 ships with this version -->
-        <version>3.0.1</version>
+        <!-- AEM 6.5.24 ships with this version -->
+        <version>3.18.0</version>
       </dependency>
       <dependency>
         <groupId>com.google.guava</groupId>
         <artifactId>guava</artifactId>
-        <!-- AEM 6.1 ships with this version -->
+        <!-- AEM 6.5.24 ships with this version -->
         <version>15.0</version>
       </dependency>
       <dependency>
@@ -203,40 +203,41 @@
       <dependency>
         <groupId>commons-io</groupId>
         <artifactId>commons-io</artifactId>
-        <version>2.4</version>
+        <!-- AEM 6.5.24 ships with this version -->
+        <version>2.20.0</version>
       </dependency>
 
       <!-- Apache HTTP Client -->
-      <!-- AEM 6.1 ships with this versions -->
+      <!-- AEM 6.5.24 ships with this versions -->
       <dependency>
         <groupId>org.apache.httpcomponents</groupId>
         <artifactId>httpcore</artifactId>
-        <version>4.3.2</version>
+        <version>4.4.8</version>
       </dependency>
       <dependency>
         <groupId>org.apache.httpcomponents</groupId>
         <artifactId>httpclient</artifactId>
-        <version>4.3.4</version>
+        <version>4.5.13</version>
       </dependency>
       <dependency>
         <groupId>org.apache.httpcomponents</groupId>
         <artifactId>httpasyncclient</artifactId>
-        <version>4.0.2</version>
+        <version>4.1.4</version>
       </dependency>
       <dependency>
         <groupId>org.apache.httpcomponents</groupId>
         <artifactId>httpcore-osgi</artifactId>
-        <version>4.3.2</version>
+        <version>4.4.8</version>
       </dependency>
       <dependency>
         <groupId>org.apache.httpcomponents</groupId>
         <artifactId>httpclient-osgi</artifactId>
-        <version>4.3.4</version>
+        <version>4.5.13</version>
       </dependency>
       <dependency>
         <groupId>org.apache.httpcomponents</groupId>
         <artifactId>httpasyncclient-osgi</artifactId>
-        <version>4.0.2</version>
+        <version>4.1.4</version>
       </dependency>
 
       <!-- Jersey -->
@@ -279,22 +280,22 @@
       <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-core</artifactId>
-        <version>2.5.3</version>
+        <version>2.16.2</version>
       </dependency>
       <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-annotations</artifactId>
-        <version>2.5.3</version>
+        <version>2.16.2</version>
       </dependency>
       <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-databind</artifactId>
-        <version>2.5.3</version>
+        <version>2.16.2</version>
       </dependency>
       <dependency>
         <groupId>com.fasterxml.jackson.module</groupId>
         <artifactId>jackson-module-jsonSchema</artifactId>
-        <version>2.5.3</version>
+        <version>2.16.2</version>
       </dependency>
       <dependency>
         <groupId>org.codehaus.jackson</groupId>
@@ -474,6 +475,7 @@
           <generateReports>true</generateReports>
           <inputEncoding>UTF-8</inputEncoding>
           <outputEncoding>UTF-8</outputEncoding>
+          <outputTimestamp>${git.commit.time}</outputTimestamp>
         </configuration>
         <executions>
           <execution>
@@ -481,6 +483,31 @@
             <goals>
               <goal>attach-descriptor</goal>
             </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Retrieve last Git commit timestamp for site generation -->
+      <plugin>
+        <groupId>io.github.git-commit-id</groupId>
+        <artifactId>git-commit-id-maven-plugin</artifactId>
+        <version>10.0.2</version>
+        <configuration>
+          <skipPoms>false</skipPoms>
+          <generateGitPropertiesFile>false</generateGitPropertiesFile>
+          <dateFormat>yyyy-MM-dd'T'HH:mm:ssXXX</dateFormat>
+          <dateFormatTimeZone>UTC</dateFormatTimeZone>
+          <includeOnlyProperties>
+            <includeOnlyProperty>^git\.commit\.time$</includeOnlyProperty>
+          </includeOnlyProperties>
+        </configuration>
+        <executions>
+          <execution>
+            <id>git-commit-time</id>
+            <goals>
+              <goal>revision</goal>
+            </goals>
+            <phase>validate</phase>
           </execution>
         </executions>
       </plugin>
